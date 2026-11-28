@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matrice na zidu za penjanje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">   <!-- izgled: datoteka style.css -->
+</head>
+<!-- =====================================================================
+     SADRŽAJ STRANICE (HTML) – samo "kostur".
+     Prazni <div> elementi (id="s1", "s2", "s3"...) popunjava JavaScript.
+     ===================================================================== -->
+<body>
+<main>
+<h1>Kako matrice broje bodove na natjecanju u penjanju?</h1>
+
+<!-- Pravila bodovanja koja korisnik može mijenjati -->
+<div class="params" id="params"></div>
+<p><button class="plain" id="reset">Vrati početne brojeve</button></p>
+
+<!-- Panel koji objašnjava račun za odabrano polje -->
+<div class="explain" id="explain" aria-live="polite"></div>
+
+<section>
+<h2>1. Zbrajanje: bodovi za top i zonu</h2>
+<p class="why">T je matrica topova (1 = top, 0 = nije), Z je matrica zona. Top uvijek znači i zonu. Bodovi bez padova: S = 25·T + 10·Z (množenje matrice brojem, pa zbrajanje matrica).</p>
+<div class="row" id="s1"></div>
+</section>
+
+<section class="s2">
+<h2>2. Oduzimanje: kazneni bodovi za padove</h2>
+<p class="why">F<sub>T</sub> su padovi do topa, F<sub>Z</sub> padovi do zone. Padovi se računaju samo ako je top (zona) osvojen. Kazna je K = 0,1·(F<sub>T</sub> + F<sub>Z</sub>), a čisti bodovi N = S − K.</p>
+<div class="row" id="s2"></div>
+<ul class="rank" id="rank"></ul>
+</section>
+
+<section class="s3">
+<h2>3. Transponiranje: koji je smjer najteži?</h2>
+<div class="rule">Pravilo: element u retku <i>i</i> i stupcu <i>j</i> postaje element u retku <i>j</i> i stupcu <i>i</i>, tj. (N<sup>T</sup>)<sub>ji</sub> = N<sub>ij</sub>. Pređi mišem preko broja da vidiš kamo je otišao.</div>
+<div class="row" id="s3"></div>
+<p class="note" id="hard"></p>
+</section>
+
+<footer>Alati: https://javascript.info/event-delegation- za mogučnost pritiska, https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/map- za izradu matrica i korišten je claude za pomoć kako povezati različite kodove.</footer>
+</main>
+
+<!-- Logika (računanje i klikovi): datoteka script.js. Mora biti na kraju. -->
+<script src="2.js"></script>
+</body>
+</html>
